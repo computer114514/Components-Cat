@@ -1,6 +1,6 @@
 <template>
     <div class="bigbox">
-        <div class="img"><fetchcatFetch :key="count" @CatList="updateCatList1"></fetchcatFetch></div>
+        <div class="img"><fetchcatFetch2 :key="count" @CatList="updateCatList1"></fetchcatFetch2></div>
         <div class="buttons" style="display:flex;justify-content: space-around;width:100%;" tabindex="0" @keydown="OneKey">
             <el-button type="primary" size="large" @click="updateIsNew" > 随机小猫(→切换)</el-button>
             <el-button type="success" size="large" @click="updateCatList2">这个不错(Enter添加)</el-button>
@@ -11,9 +11,10 @@
 
 <script lang="js" setup>
     import {onMounted, ref,onUnmounted} from "vue"
-    import fetchcatFetch from "./fetchcatFetch2.vue"
+    import fetchcatFetch2 from "./fetchcatFetch2.vue"
 
     const emit=defineEmits(["CatList"])
+
     const count=ref(0)
     const urlData=ref("");
 

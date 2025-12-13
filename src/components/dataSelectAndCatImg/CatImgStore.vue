@@ -1,44 +1,43 @@
 <template>
     <div class="bigHeader">
-        <el-button size="large" @click="()=>{if(isFetch===false)isFetch=!isFetch;}">捕获新猫猫</el-button>
+        <el-button size="large" @click="Fetch">捕获新猫猫</el-button>
         <div class="Cat-Selector" :class="{fix:isfix}" ref="CatSelector">
             <span v-for="item in list" :key="item" class="Cat-Selector-list">
-                <img :src="item" alt="err" @click="()=>{if(isFetch===true)isFetch=!isFetch;CatStoreUrl=item;}">
-                <i class="iconfont icon-shanchu" @click="()=>{list=list.filter(itemTwo=>itemTwo!==item);fun()}"></i>
+                <img :src="item" alt="err" @click="()=>{CatStoreUrl=item;noFetch()}">
+                <i class="iconfont icon-shanchu" @click="delList(item)"></i>
             </span>
         </div>
     </div>
-    <fetchCat @CatList="updateCatList" v-if="isFetch"></fetchCat>
-    <fetchCatCopy :CatStoreUrl="CatStoreUrl" v-if="!isFetch"></fetchCatCopy>
+
     <link rel="stylesheet" href="/public/图标/删除/iconfont.css">
 </template>
 
 <script lang="js" setup>
-    import fetchCat from './fetchCat2.vue';
-    import {nextTick, onMounted, ref} from "vue"
-    import fetchCatCopy from './fetchCat2Copy.vue';
+    import {onMounted, ref} from "vue"
 // import { linkEmits } from 'element-plus';
-    const list=ref([])
+
     const CatSelector=ref(null)
-    //这个同名的就是这个元素。
-    const isFetch=ref(true)
+    //这个和模版上同名的就是这个元素。
+    const props=defineProps(["isFetch","list","isfix"])
+    const emit=defineEmits(["saveDom","CatStoreUrl","FetchBack","Fetch","noFetch","delList"])
     const CatStoreUrl=ref("")
-
-    function updateCatList(url){
-        console.log("is list value????",list.value[0])
-        list.value=list.value.filter(item=>item!==url)
-        list.value.push(url)
-        fun()
+    
+    onMounted(()=>{
+        emit("saveDom",CatSelector.value)
+        
+    })
+    function Fetch(){
+        //在子组件中修改可不是什么明智的选择
+        emit("Fetch")
     }
-
-    const isfix=ref(false);
-    async function fun(){
-            await nextTick();
-            const height=CatSelector.value.offsetHeight;
-            isfix.value=height>165;
+    function noFetch(){
+        //在子组件中修改可不是什么明智的选择
+        emit("noFetch");
+        emit("CatStoreUrl",CatStoreUrl.value)
     }
-
-
+    function delList(e){
+        emit("delList",e)
+    }
     //nexTick代表等dom元素更新完成之后
 
 </script>
